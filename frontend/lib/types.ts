@@ -1,0 +1,11 @@
+export type User={id:number;username:string;email?:string};
+export type FlashcardItem={question?:string;answer?:string;front?:string;back?:string};
+export type QuizItem={question:string;options:string[];correct_answer:string};
+export type StructuredSummary={purpose?:string;title?:string;overview:string;sections:Array<{title?:string;heading?:string;summary?:string;content?:string;key_points?:string[];order?:number;source_chunk_ids?:number[];source_page_range?:string}>;key_concepts?:Array<{term:string;definition:string}>;important_facts?:string[];conclusions?:string[];study_points?:string[];quick_review?:string[];critical_points?:string[];conclusion?:string;review_notes?:string[];full_markdown?:string;mode?:"concise"|"detailed"|"comprehensive";language?:string;word_count?:number;source_word_count?:number;compression_ratio?:number;coverage_ratio?:number;created_at?:string;prompt_version?:string;generation_metrics?:Record<string,unknown>};
+export type StudyMaterial={summary?:string|StructuredSummary;key_concepts?:string[];flashcards?:FlashcardItem[];quiz?:QuizItem[];study_advice?:string;learning_points?:string[];difficulty?:string;estimated_minutes?:number};
+export type MaterialStatus="pending"|"generating"|"ready"|"failed";
+export type DocumentItem={id:number;file_name:string;analysis?:string;created_at:string;status?:"uploaded"|"parsing"|"chunking"|"embedding"|"indexing"|"generating_material"|"ready"|"failed";error_message?:string|null;summary_status?:MaterialStatus;analysis_status?:MaterialStatus;flashcards_status?:MaterialStatus;quiz_status?:MaterialStatus;flashcard_progress?:Record<string,boolean>;study_material?:StudyMaterial|null;statistics?:{word_count:number;character_count:number;chunk_count:number;page_count:number|null}};
+export type ChatSession={id:number;title:string;session_type:string;document_id?:number|null;updated_at?:string;created_at?:string};
+export type Message={id:number;role:"user"|"assistant";content:string;created_at?:string;metadata?:Record<string,unknown>};
+export type ApiEnvelope<T>={success:true;data:T};
+export type DashboardData={user:User;analytics:Record<string,any>;today_tasks:Array<Record<string,any>>;documents:DocumentItem[];recent_chats:ChatSession[]};

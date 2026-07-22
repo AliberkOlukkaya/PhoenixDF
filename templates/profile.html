@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - PhoenixDF</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .profile-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .value {
+            color: #333;
+            font-size: 16px;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PhoenixDF <small>AI Study Workspace</small></h1>
+        <div>
+            <a href="{{ url_for('dashboard') }}" style="color: white; text-decoration: none; margin-right: 20px;">Dashboard</a>
+            <a href="{{ url_for('logout') }}" style="color: white; text-decoration: none;">Çıkış</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Dashboard'a Dön</a>
+
+        <div class="card">
+            <h1>👤 Profil Bilgileri</h1>
+
+            <div class="profile-item">
+                <div class="label">Kullanıcı Adı</div>
+                <div class="value">{{ user.username }}</div>
+            </div>
+
+            <div class="profile-item">
+                <div class="label">Email</div>
+                <div class="value">{{ user.email }}</div>
+            </div>
+
+            <div class="profile-item">
+                <div class="label">Üyelik Tarihi</div>
+                <div class="value">{{ user.created_at }}</div>
+            </div>
+
+            <div class="profile-item">
+                <div class="label">İstatistikler</div>
+                <div class="value">
+                    <p>🎓 Çalışmaya Hazır!</p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="btn">Dashboard'a Dön</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Çıkış Yap</a>
+        </div>
+    </div>
+</body>
+</html>

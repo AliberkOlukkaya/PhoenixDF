@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analiz Detayı</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .date {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .analysis-text {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+        textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.chat-answer {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.chat-answer p {
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.agent-plan {
+    background: #e3f2fd;
+    border-left: 4px solid #2196F3;
+    padding: 12px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+
+.agent-steps {
+    margin-top: 20px;
+}
+
+.agent-step {
+    background: #f5f5f5;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border-left: 4px solid #4CAF50;
+}
+
+.agent-step h4 {
+    margin: 0 0 8px 0;
+    color: #333;
+}
+
+.agent-step-content {
+    white-space: pre-wrap;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="/history">
+        ← Geçmişe Dön
+    </a>
+
+    <div class="card">
+
+        <h1>{{ selected_analysis["file_name"] }}</h1>
+
+        <div class="date">
+            {{ selected_analysis["created_at"] }}
+        </div>
+
+        <hr>
+
+        <div class="analysis-text">
+            {{ selected_analysis["analysis"] }}
+        </div>
+        <section class="result">
+    <div class="result-header">
+        <h2>💬 PDF ile Sohbet</h2>
+    </div>
+
+    <form
+        method="POST"
+        action="{{ url_for(
+            'history_detail',
+            analysis_id=selected_analysis['id']
+        ) }}"
+    >
+        <label for="question">PDF hakkında bir soru sor:</label>
+
+        <textarea
+            id="question"
+            name="question"
+            rows="4"
+            required
+            placeholder="Örneğin: Bu belgenin ana fikri nedir?"
+        >{{ question or "" }}</textarea>
+
+        <button type="submit">
+            Soruyu Gönder
+        </button>
+    </form>
+
+    {% if chat_error %}
+        <p class="error">{{ chat_error }}</p>
+    {% endif %}
+
+    {% if agent_plan %}
+        <div class="agent-plan">
+            <strong>📋 Agent Plan:</strong> {{ agent_plan }}
+        </div>
+    {% endif %}
+
+    {% if agent_steps %}
+        <div class="agent-steps">
+            {% for step in agent_steps %}
+                <div class="agent-step">
+                    <h4>Adım {{ step.step }} - {{ step.task | upper }}</h4>
+                    <div class="agent-step-content">{{ step.result }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if chat_answer %}
+        <div class="chat-answer">
+            <h3>✨ AI Agent Cevabı</h3>
+            <p>{{ chat_answer }}</p>
+        </div>
+    {% endif %}
+</section>
+    </div>
+
+</div>
+
+</body>
+</html>

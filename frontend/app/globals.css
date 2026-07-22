@@ -1,0 +1,11 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--canvas:245 245 245;--panel:255 255 255;--ink:11 11 15;--muted:102 102 112;--line:225 225 228;--brand:255 138 0;--accent:255 77 77}
+.dark{--canvas:11 11 15;--panel:18 18 23;--ink:245 245 245;--muted:161 161 170;--line:42 42 48;--brand:255 138 0;--accent:255 77 77}
+*{border-color:rgb(var(--line))}html{scroll-behavior:smooth}body{background-color:rgb(var(--canvas));background-image:radial-gradient(circle at 82% -10%,rgba(255,138,0,.10),transparent 28%),radial-gradient(circle at -5% 110%,rgba(255,77,77,.07),transparent 24%);color:rgb(var(--ink));font-feature-settings:"cv02","cv03","cv04","cv11"}
+button,input,textarea,select{outline:none}button{will-change:transform}:focus-visible{outline:2px solid rgb(var(--brand));outline-offset:3px}
+::selection{background:rgba(255,138,0,.28)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(min-width:1280px){[data-workspace-root]>aside{height:100%;min-height:0;overflow:hidden}}
+[data-workspace-root]>aside>header,[data-workspace-root]>aside>form{flex-shrink:0}
+[data-workspace-root]>aside>.flex-1{min-height:0;overscroll-behavior:contain}
+[data-workspace-root]>aside textarea{max-height:9rem;overflow-y:auto}

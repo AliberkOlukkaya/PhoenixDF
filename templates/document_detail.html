@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ document.file_name }} - PhoenixDF</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .document-info {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .analysis-text {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .chat-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+        }
+        .agent-plan {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        .agent-step {
+            background: #f5f5f5;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #4CAF50;
+        }
+        .agent-step h4 {
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .chat-answer {
+            background: #f0f8ff;
+            padding: 16px;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        .quiz-question { padding: 18px 0; border-bottom: 1px solid #eee; }
+        .quiz-question p { font-weight: 600; margin-bottom: 10px; }
+        .quiz-option { display: block; padding: 7px 0; cursor: pointer; }
+        .quiz-result { margin-top: 16px; padding: 12px; border-radius: 6px; background: #e8f5e9; }
+        .flashcard { padding: 24px; border: 2px solid #667eea; border-radius: 10px; text-align: center; margin-top: 16px; }
+        .flashcard-answer { margin-top: 16px; padding-top: 16px; border-top: 1px solid #ddd; color: #333; }
+        .flashcard-actions { display: flex; justify-content: center; gap: 10px; }
+        .flashcard-actions .btn { width: auto; }
+        .btn-secondary { background: #777; }
+        .mastered-label { color: #2e7d32; font-weight: 600; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PhoenixDF <small>AI Study Workspace</small></h1>
+        <div>
+            <a href="{{ url_for('dashboard') }}" style="color: white; text-decoration: none; margin-right: 20px;">Dashboard</a>
+            <a href="{{ url_for('logout') }}" style="color: white; text-decoration: none;">Çıkış</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Dashboard'a Dön</a>
+
+        <div class="card">
+            <h1>📄 {{ document.file_name }}</h1>
+            <div class="document-info">
+                Yüklenme: {{ document.created_at }}
+            </div>
+            <form method="post" action="{{ url_for('new_chat_session') }}">
+                <input type="hidden" name="session_type" value="document">
+                <input type="hidden" name="document_id" value="{{ document.id }}">
+                <button type="submit" class="btn">Bu belgeyle yeni sohbet</button>
+            </form>
+
+            <h3>📊 Analiz</h3>
+            <div class="analysis-text">{{ document.analysis }}</div>
+
+            {% if study_material and study_material.quiz %}
+                <div class="chat-section">
+                    <h2>Quiz</h2>
+                    <form id="quiz-form">
+                        {% for item in study_material.quiz %}
+                            {% set question_index = loop.index0 %}
+                            <div class="quiz-question" data-answer="{{ item.correct_answer }}">
+                                <p>{{ loop.index }}. {{ item.question }}</p>
+                                {% for option in item.options %}
+                                    <label class="quiz-option">
+                                        <input type="radio" name="question-{{ question_index }}" value="{{ option }}" required>
+                                        {{ option }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn">Quiz'i Bitir</button>
+                    </form>
+                    <div id="quiz-result" class="quiz-result" hidden></div>
+                </div>
+            {% endif %}
+
+            {% if study_material and study_material.flashcards %}
+                <div class="chat-section">
+                    <h2>Flashcard'lar</h2>
+                    {% for card in study_material.flashcards %}
+                        {% set card_id = loop.index0 | string %}
+                        <div class="flashcard" data-card-id="{{ card_id }}">
+                            <strong>{{ loop.index }}. {{ card.question }}</strong>
+                            <div class="flashcard-answer" hidden>{{ card.answer }}</div>
+                            <button type="button" class="btn reveal-card">Cevabı Göster</button>
+                            <div class="flashcard-actions" hidden>
+                                <button type="button" class="btn btn-secondary save-card" data-mastered="false">Tekrar Et</button>
+                                <button type="button" class="btn save-card" data-mastered="true">Öğrendim</button>
+                            </div>
+                            {% if flashcard_progress.get(card_id) %}
+                                <div class="mastered-label">Öğrenildi</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="chat-section">
+                <h2>💬 PDF ile Sohbet</h2>
+
+                {% if chat_error %}
+                    <div class="error">{{ chat_error }}</div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('run_document_agent', document_id=document.id) }}">
+                    <label for="question">PDF hakkında bir soru sor veya görev ver:</label>
+                    <textarea id="question" name="question" placeholder="Örneğin: Bana özetini çıkar, sonra 20 soru hazırla" required></textarea>
+                    <button type="submit" class="btn">Gönder</button>
+                </form>
+
+                {% if agent_plan %}
+                    <div class="agent-plan">
+                        <strong>📋 Plan:</strong> {{ agent_plan }}
+                        {% if agent_planned_steps %}
+                            <ol style="margin: 10px 0 0 20px;">
+                                {% for planned_step in agent_planned_steps %}
+                                    <li>{{ planned_step.tool }}</li>
+                                {% endfor %}
+                            </ol>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% if agent_steps %}
+                    <div style="margin-top: 20px;">
+                        <h3>📑 Adımlar</h3>
+                        {% for step in agent_steps %}
+                            <div class="agent-step">
+                                <h4>Adım {{ loop.index }} - {{ (step.tool or step.task) | upper }} {% if step.status %}({{ step.status }}){% endif %}</h4>
+                                {% if step.result %}
+                                    <div style="white-space: pre-wrap; line-height: 1.6; font-size: 14px;">{{ step.result.content or step.result }}</div>
+                                {% elif step.error %}
+                                    <div class="error">{{ step.error }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if chat_answer %}
+                    <div class="chat-answer">
+                        <strong>✨ AI Agent Cevabı:</strong>
+                        {{ chat_answer }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script>
+        const quizForm = document.getElementById('quiz-form');
+        if (quizForm) {
+            quizForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const questions = [...quizForm.querySelectorAll('.quiz-question')];
+                const correctAnswers = questions.filter((question) => {
+                    const selected = question.querySelector('input:checked');
+                    return selected && selected.value === question.dataset.answer;
+                }).length;
+                const result = document.getElementById('quiz-result');
+                result.textContent = `${questions.length} soruda ${correctAnswers} doğru cevap.`;
+                result.hidden = false;
+                quizForm.querySelectorAll('input, button').forEach((element) => element.disabled = true);
+
+                fetch('{{ url_for("quiz_result", document_id=document.id) }}', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        questions_count: questions.length,
+                        correct_answers: correctAnswers
+                    })
+                }).catch((error) => console.error('Quiz sonucu kaydedilemedi.', error));
+            });
+        }
+
+        document.querySelectorAll('.flashcard').forEach((card) => {
+            const revealButton = card.querySelector('.reveal-card');
+            const answer = card.querySelector('.flashcard-answer');
+            const actions = card.querySelector('.flashcard-actions');
+
+            revealButton.addEventListener('click', () => {
+                answer.hidden = false;
+                actions.hidden = false;
+                revealButton.hidden = true;
+            });
+
+            card.querySelectorAll('.save-card').forEach((button) => {
+                button.addEventListener('click', async () => {
+                    const mastered = button.dataset.mastered === 'true';
+                    const response = await fetch(
+                        '{{ url_for("flashcard_progress_result", document_id=document.id) }}',
+                        {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({
+                                flashcard_id: card.dataset.cardId,
+                                mastered: mastered
+                            })
+                        }
+                    );
+                    if (response.ok) {
+                        let label = card.querySelector('.mastered-label');
+                        if (mastered && !label) {
+                            label = document.createElement('div');
+                            label.className = 'mastered-label';
+                            card.appendChild(label);
+                        }
+                        if (label) {
+                            label.textContent = mastered ? 'Öğrenildi' : 'Tekrar edilecek';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

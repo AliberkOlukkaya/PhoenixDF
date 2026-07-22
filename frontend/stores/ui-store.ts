@@ -1,0 +1,3 @@
+import {create} from "zustand";import {persist} from "zustand/middleware";
+type UI={sidebar:boolean;aiPanel:boolean;activeChat:number|null;activeDocument:number|null;draft:string;toggleSidebar:()=>void;toggleAI:()=>void;setChat:(v:number|null)=>void;setDocument:(v:number|null)=>void;setDraft:(v:string)=>void};
+export const useUI=create<UI>()(persist((set)=>({sidebar:true,aiPanel:true,activeChat:null,activeDocument:null,draft:"",toggleSidebar:()=>set(s=>({sidebar:!s.sidebar})),toggleAI:()=>set(s=>({aiPanel:!s.aiPanel})),setChat:v=>set({activeChat:v}),setDocument:v=>set({activeDocument:v}),setDraft:v=>set({draft:v})}),{name:"phoenixdf-ui"}));

@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: .
+    env_file: .env
+    volumes:
+      - phoenixdf-data:/app/data
+    ports:
+      - "5000:5000"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        FLASK_API_ORIGIN: http://backend:5000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+volumes:
+  phoenixdf-data:

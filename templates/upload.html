@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Yükle - PhoenixDF</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+        }
+        .upload-area {
+            border: 2px dashed #667eea;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            background: #f9f9ff;
+        }
+        .upload-area p {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .upload-area input[type="file"] {
+            display: none;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PhoenixDF <small>AI Study Workspace</small></h1>
+        <div>
+            <a href="{{ url_for('dashboard') }}" style="color: white; text-decoration: none; margin-right: 20px;">Dashboard</a>
+            <a href="{{ url_for('logout') }}" style="color: white; text-decoration: none;">Çıkış</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Dashboard'a Dön</a>
+
+        <div class="card">
+            <h1>📄 PDF Yükle</h1>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                    <p>📁 PDF dosyası seçmek için tıkla</p>
+                    <small>veya sürükle ve bırak</small>
+                    <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" required>
+                </div>
+
+                <button type="submit" class="btn">Yükle ve Analiz Et</button>
+            </form>
+
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 14px;">
+                <p><strong>Not:</strong> Maksimum dosya boyutu 16 MB'dir. PDF'ini yükledikten sonra otomatik olarak:</p>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>Metin ayıklanır</li>
+                    <li>Otomatik analiz yapılır</li>
+                    <li>Çalışma materyalleri oluşturulur</li>
+                    <li>AI ile sohbet etmeye hazır hale gelir</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
